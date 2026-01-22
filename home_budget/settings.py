@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'apps.income',
     'apps.investment',
     'apps.mortgage',
+    'apps.budget',
 ]
 
 MIDDLEWARE = [

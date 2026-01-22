@@ -9,14 +9,20 @@ class Expense(models.Model):
         (VARIABLE, "Variable"),
     ]
 
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
     date = models.DateField()
-    category = models.CharField(max_length=100)
-    amount = models.DecimalField(max_digits=10, decimal_places=2)
-    expense_type = models.CharField(max_length=10, choices=TYPE_CHOICES)
-    note = models.CharField(max_length=255, blank=True)
 
-    class Meta:
-        ordering = ["-date"]
+    category = models.ForeignKey(
+        "ExpenseCategory",
+        on_delete=models.PROTECT
+    )
+    expense_type = models.CharField(
+        max_length=10,
+        choices=TYPE_CHOICES
+    )
 
-    def __str__(self):
-        return f"{self.category} - {self.amount} PLN"
+    description = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+class ExpenseCategory(models.Model):
+    name = models.CharField(max_length=50, unique=True)

@@ -1,13 +1,21 @@
 from django.db import models
 
 class Income(models.Model):
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
     date = models.DateField()
-    source = models.CharField(max_length=100)
-    amount = models.DecimalField(max_digits=10, decimal_places=2)
-    note = models.CharField(max_length=255, blank=True)
 
-    class Meta:
-        ordering = ["-date"]
+    source = models.ForeignKey(
+        "IncomeSource",
+        on_delete=models.PROTECT
+    )
 
-    def __str__(self):
-        return f"{self.source} - {self.amount} PLN"
+    description = models.TextField(blank=True)
+    is_fixed = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+  
+
+class IncomeSource(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+
+
+    
